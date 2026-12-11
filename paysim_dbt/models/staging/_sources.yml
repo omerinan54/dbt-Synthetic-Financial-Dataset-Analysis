@@ -39,6 +39,7 @@ sources:
               - accepted_values:
                   arguments:
                     values: [0, 1]
+                    quote: false
           - name: isFlaggedFraud
             description: "Eski kural motoru bayrağı (0/1)"
             tests:
@@ -46,3 +47,4 @@ sources:
               - accepted_values:
                   arguments:
                     values: [0, 1]
+                    quote: false
