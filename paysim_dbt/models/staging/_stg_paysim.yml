@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_paysim__transactions
+    description: "Temizlenmiş, tiplendirilmiş ve surrogate key atanmış PaySim işlemleri."
+    columns:
+      - name: transaction_id
+        description: "Satır içeriği ve sıra numarasından türetilmiş tekil işlem anahtarı."
+        tests:
+          - unique
+          - not_null
+      - name: step_hour
+        description: "Simülasyondaki saat adımı (1-743)."
+        tests:
+          - not_null
+      - name: sim_day
+        description: "Simülasyon günü (1-31); tablo partition anahtarı."
+        tests:
+          - not_null
+      - name: tx_type
+        description: "İşlem türü."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["CASH_IN", "CASH_OUT", "DEBIT", "PAYMENT", "TRANSFER"]
+      - name: orig_account_type
+        description: "Gönderen hesap ön eki (PaySim verisinde daima C)."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["C"]
+      - name: dest_account_type
+        description: "Alıcı hesap ön eki (C: müşteri, M: işyeri)."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["C", "M"]
+      - name: is_fraud
+        tests:
+          - not_null
+      - name: is_flagged_fraud
+        tests:
+          - not_null

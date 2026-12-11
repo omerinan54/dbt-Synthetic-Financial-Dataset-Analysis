@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: fct_transactions
+    description: "Zenginleştirilmiş işlem bazlı ana olgu tablosu (BI ve ML özellikleri için hazır)."
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null
+      - name: sim_day
+        tests:
+          - not_null
+      - name: tx_type
+        tests:
+          - not_null
+      - name: is_fraud
+        tests:
+          - not_null
+
+  - name: dim_dest_accounts
+    description: "Alıcı hesap (nameDest) bazlı özet ve risk profili boyut tablosu."
+    columns:
+      - name: dest_account_id
+        tests:
+          - unique
+          - not_null
+      - name: dest_account_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["C", "M"]
+
+  - name: mart_fraud_hourly_summary
+    description: "Saatlik (step_hour) ve işlem türü bazlı fraud ve hacim özeti."
+    columns:
+      - name: step_hour
+        tests:
+          - not_null
+      - name: tx_type
+        tests:
+          - not_null
+
+  - name: mart_rule_vs_actual_summary
+    description: "Eski kural motoru (is_flagged_fraud) ile gerçek dolandırıcılık (is_fraud) karşılaştırma matrisi."
+    columns:
+      - name: tx_type
+        tests:
+          - not_null
+      - name: rule_evaluation_bucket
+        tests:
+          - not_null
+
+  - name: mart_amount_distribution
+    description: "Power BI Sayfa 02 ve 03 için tutar bantları bazlı işlem ve fraud dağılımı."
+    columns:
+      - name: tx_type
+        tests:
+          - not_null
+      - name: amount_bucket
+        tests:
+          - not_null
+      - name: tx_count
+        tests:
+          - not_null
+
+  - name: mart_risk_signals_summary
+    description: "Power BI Sayfa 05 için bakiye mutabakatı ve risk göstergeleri özeti."
+    columns:
+      - name: tx_type
+        tests:
+          - not_null
+      - name: tx_count
+        tests:
+          - not_null
+
+  - name: mart_top_risk_dest_accounts
+    description: "Power BI Sayfa 05 için fraud geçmişi olan veya yüksek sıklıklı (>=20) alıcı hesaplar."
+    columns:
+      - name: dest_account_id
+        tests:
+          - unique
+          - not_null

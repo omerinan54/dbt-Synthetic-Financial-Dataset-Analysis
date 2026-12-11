@@ -1,0 +1,19 @@
+# Bu dosyayı ~/.dbt/profiles.yml konumuna kopyalayıp kendi GCP Proje ID'nizle güncelleyin.
+# (Veya ortam değişkeni kullanın: $env:GCP_PROJECT_ID = "proje-idniz")
+
+paysim_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      # Lokal geliştirme için en kolayı: `gcloud auth application-default login` sonrası oauth
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT_ID', 'astute-solstice-419415') }}"
+      dataset: dbt_paysim_dev
+      location: EU
+      threads: 4
+      timeout_seconds: 300
+      priority: interactive
+      # Servis hesabı JSON anahtarı kullanmak isterseniz üstteki method: oauth yerine aşağıdakini açın:
+      # method: service-account
+      # keyfile: C:/path/to/service-account.json

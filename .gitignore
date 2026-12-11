@@ -1,0 +1,18 @@
+# Raw & generated data files
+*.csv
+*.csv.gz
+data/
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# dbt artifacts & credentials
+paysim_dbt/target/
+paysim_dbt/dbt_packages/
+paysim_dbt/logs/
+profiles.yml
+*.json
+!scripts/raw_transactions_schema.json

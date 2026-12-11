@@ -1,0 +1,48 @@
+version: 2
+
+sources:
+  - name: raw_paysim
+    description: "PaySim sentetik mobil para işlem verisi (PS_20174392719_1491204439457_log.csv)"
+    database: "{{ env_var('GCP_PROJECT_ID', 'astute-solstice-419415') }}"
+    schema: raw_paysim
+    tables:
+      - name: transactions
+        description: "Ham mobil para işlem kayıtları (~6.36 milyon satır, 743 saatlik simülasyon)"
+        columns:
+          - name: step
+            description: "Simülasyon zaman adımı (1 adım = 1 saat, 1-743 arası)"
+            tests:
+              - not_null
+          - name: type
+            description: "İşlem türü (CASH_IN, CASH_OUT, DEBIT, PAYMENT, TRANSFER)"
+            tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: ["CASH_IN", "CASH_OUT", "DEBIT", "PAYMENT", "TRANSFER"]
+          - name: amount
+            description: "İşlem tutarı"
+            tests:
+              - not_null
+          - name: nameOrig
+            description: "İşlemi başlatan hesap ID"
+            tests:
+              - not_null
+          - name: nameDest
+            description: "Alıcı hesap ID (C: müşteri, M: işyeri)"
+            tests:
+              - not_null
+          - name: isFraud
+            description: "Simüle edilmiş dolandırıcılık etiketi (0/1)"
+            tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [0, 1]
+          - name: isFlaggedFraud
+            description: "Eski kural motoru bayrağı (0/1)"
+            tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [0, 1]
