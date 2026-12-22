@@ -16,3 +16,4 @@ paysim_dbt/logs/
 profiles.yml
 *.json
 !scripts/raw_transactions_schema.json
+!powerbi/*.json
