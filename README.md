@@ -214,4 +214,4 @@ BigQuery Gold Mart tablolarına (`Import Mode`) bağlanan, özel kurumsal şablo
 
 ## 👤 İletişim
 
-- **Ömer Faruk İnan** — [GitHub](https://github.com/omerinan54) · [LinkedIn](https://www.linkedin.com/in/omerfarukinan)
+- **Ömer Faruk İnan** — [Portfolio](https://omerinan54.github.io/) · [GitHub](https://github.com/omerinan54) · [LinkedIn](https://www.linkedin.com/in/omerfarukinan)
