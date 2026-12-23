@@ -130,13 +130,13 @@ BigQuery Gold Mart tablolarına (`Import Mode`) bağlanan, özel kurumsal şablo
 ### ⭐ Öne Çıkan Sayfalar
 
 **01 — Executive Overview (Yönetici Özeti & Kural Motoru Performansı)**
-![Executive Overview](assets/01_executive_overview.png)
+![Executive Overview](assets/assets01_executive_overview.png)
 
 **04 — Time Intelligence (24 Saatlik Gece Risk Sıçraması & 31 Günlük Trend)**
-![Time Intelligence](assets/04_time_intelligence.png)
+![Time Intelligence](assets/assets04_time_intelligence.png)
 
 **06 — ML Fraud Prediction (Model Kıyaslama, Canlı SHAP & Risk Bantları)**
-![ML Fraud Prediction](assets/06_ml_fraud_prediction.png)
+![ML Fraud Prediction](assets/assets06_ml_fraud_prediction.png)
 
 <details>
 <summary>📂 <b>Tüm Dashboard Sayfalarını Görüntülemek İçin Tıklayın (02, 03, 05)</b></summary>
@@ -145,15 +145,13 @@ BigQuery Gold Mart tablolarına (`Import Mode`) bağlanan, özel kurumsal şablo
 
 | Sayfa 02: Transaction Analysis | Sayfa 03: Fraud Analysis |
 | :---: | :---: |
-| ![Transaction Analysis](assets/02_transaction_analysis.png) | ![Fraud Analysis](assets/03_fraud_analysis.png) |
+| ![Transaction Analysis](assets/assets02_transaction_analysis.png) | ![Fraud Analysis](assets/assets03_fraud_analysis.png) |
 
 | Sayfa 05: Account & Risk Analysis |
 | :---: |
-| ![Account & Risk Analysis](assets/05_account_risk_analysis.png) |
+| ![Account & Risk Analysis](assets/assets05_account_risk_analysis.png) |
 
 </details>
-
-*(Power BI Desktop’tan sayfaları PNG olarak `assets/` klasörüne aktardığınızda görseller burada otomatik görüntülenecektir.)*
 
 ---
 
@@ -169,18 +167,17 @@ BigQuery Gold Mart tablolarına (`Import Mode`) bağlanan, özel kurumsal şablo
 │   │   └── marts/                               # fct_transactions, dim_dest_accounts ve 5 mart_*.sql
 │   └── tests/                                   # 3 özel iş kuralı veri sözleşmesi testi
 ├── scripts/
-│   ├── colab_load_to_bigquery.ipynb             # Ana CSV -> BigQuery yükleme notebook'u
-│   ├── colab_fraud_prediction_model.ipynb       # ML benchmark, SHAP & BigQuery export notebook'u
-│   ├── descriptive_stats.py                     # BigQuery üzerinden betimsel istatistikler
-│   ├── run_hypothesis_tests.py                  # Ki-Kare, Mann-Whitney U & Welch t-test betiği
-│   ├── train_fraud_model.py                     # Lokal / CLI ML eğitim betiği
-│   ├── prepare_csv_for_bq.py                    # CSV gzip / 80 MB parçalama aracı
-│   ├── load_to_bigquery.ps1                     # BigQuery CLI yükleme otomasyonu
-│   └── raw_transactions_schema.json             # BigQuery ham tablo şeması
+│   ├── Synthetic_Financial_Dataset_betimsel_istatistikler_ve_Korelasyon_Testleri.ipynb  # BigQuery yükleme, betimsel istatistikler & H1-H3 testleri
+│   └── colab_fraud_prediction_model.ipynb                                               # ML benchmark (LightGBM/XGBoost/LR), SHAP & BigQuery export
 ├── powerbi/
-│   ├── paysim_canvas_bg.png                     # 1920x1080 kurumsal tuval arka plan şablonu
-│   ├── paysim_light_theme.json                  # Power BI açık tema JSON
-│   └── paysim_dark_theme.json                   # Power BI koyu tema JSON
+│   ├── Synthetic Financial Dataset Analysis.pbix # 6 sayfalık Power BI Desktop raporu
+│   ├── paysim_canvas_bg.png                      # 1920x1080 kurumsal tuval arka plan şablonu
+│   ├── paysim_light_theme.json                   # Power BI açık tema JSON
+│   └── paysim_dark_theme.json                    # Power BI koyu tema JSON
+├── assets/
+│   ├── architecture_pipeline.png                # Uçtan uca mimari diyagramı
+│   ├── dbt_data_lineage.png                     # dbt & ML veri soy ağacı diyagramı
+│   └── 01..06_*.png                             # Power BI 6 sayfa ekran görüntüleri
 └── README.md
 ```
 
@@ -194,9 +191,8 @@ BigQuery Gold Mart tablolarına (`Import Mode`) bağlanan, özel kurumsal şablo
    cd dbt-Synthetic-Financial-Dataset-Analysis
    ```
 
-2. **Ham Veriyi BigQuery’ye Yükleyin:**
-   - [Kaggle PaySim1](https://www.kaggle.com/datasets/ealaxi/paysim1) veri setini indirin.
-   - `scripts/colab_load_to_bigquery.ipynb` üzerinden (veya lokalde `scripts/load_to_bigquery.ps1` ile) `raw_paysim.transactions` tablosuna yükleyin.
+2. **Veri Yükleme, Betimsel İstatistikler & Hipotez Testleri:**
+   - [Kaggle PaySim1](https://www.kaggle.com/datasets/ealaxi/paysim1) veri setini `scripts/Synthetic_Financial_Dataset_betimsel_istatistikler_ve_Korelasyon_Testleri.ipynb` notebook’u üzerinden Google Colab ile BigQuery `raw_paysim.transactions` tablosuna aktarın; dbt sonrası aynı notebook ile betimsel istatistikleri ve Ki-Kare / Mann-Whitney U / Welch t-testlerini çalıştırın.
 
 3. **dbt Dönüşümlerini ve Testleri Çalıştırın:**
    - dbt Cloud (Project subdirectory: `paysim_dbt`) veya lokal `dbt-bigquery` (Python 3.10–3.12) üzerinden:
@@ -206,9 +202,9 @@ BigQuery Gold Mart tablolarına (`Import Mode`) bağlanan, özel kurumsal şablo
      dbt test
      ```
 
-4. **İstatistiksel Testler & ML Modeli:**
-   - `scripts/descriptive_stats.py` ve `scripts/run_hypothesis_tests.py` ile hipotezleri doğrulayın.
-   - `scripts/colab_fraud_prediction_model.ipynb` notebook’unu çalıştırarak `mart_ml_*` tablolarını BigQuery’ye aktarın ve Power BI Desktop raporunu güncelleyin.
+4. **ML Modeli & Power BI Raporu:**
+   - `scripts/colab_fraud_prediction_model.ipynb` notebook’unu çalıştırarak `mart_ml_*` tablolarını BigQuery’ye aktarın.
+   - `powerbi/Synthetic Financial Dataset Analysis.pbix` dosyasını **Power BI Desktop** ile açıp `Verileri Yenile` diyerek tüm 6 sayfayı görüntüleyin.
 
 ---
 
